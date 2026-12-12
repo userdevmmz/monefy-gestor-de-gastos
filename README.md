@@ -65,7 +65,10 @@ Cada usuario tiene sus datos en `users/{uid}`, con las subcolecciones `transacci
 
 ## Ejecución local
 
+Los archivos de configuración de Firebase no se incluyen en el repositorio. Para ejecutar el proyecto, conecta tu propio proyecto de Firebase con [FlutterFire CLI](https://firebase.google.com/docs/flutter/setup):
+
 ```bash
+flutterfire configure
 flutter pub get
 flutter run
 ```

@@ -55,3 +55,12 @@ app.*.map.json
 android/key.properties
 **/serviceAccountKey*.json
 **/*firebase-adminsdk*.json
+
+# Configuración de Firebase (cada quien genera la suya)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+firebase.json
+.firebaserc
+.firebase/
