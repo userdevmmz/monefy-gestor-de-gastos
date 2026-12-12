@@ -31,7 +31,9 @@ Proyecto desarrollado para la materia **Desarrollo de Aplicaciones Móviles** en
 
 ## Descarga
 
-El APK está disponible en [Releases](https://github.com/userdevmmz/monefy-gestor-de-gastos/releases/latest). Requiere Android 7.0 o superior.
+**[Descargar monefy-v1.0.0.apk](https://github.com/userdevmmz/monefy-gestor-de-gastos/releases/latest/download/monefy-v1.0.0.apk)** — abre este enlace desde tu teléfono Android para descargar e instalar la app. También está disponible en [Releases](https://github.com/userdevmmz/monefy-gestor-de-gastos/releases/latest).
+
+Requiere Android 7.0 o superior. Al instalar, Android puede pedir permiso para instalar apps de fuentes desconocidas.
 
 ## Tecnologías
 
