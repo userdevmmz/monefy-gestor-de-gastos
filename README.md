@@ -1,18 +1,47 @@
 <div align="center">
 
-# 💰 Monefy — Gestor de Gastos
+<img src="docs/logo.png" alt="Logo de Monefy" width="120">
 
-**Controla tus ingresos y gastos de forma sencilla desde tu teléfono Android.**
+# Monefy — Gestor de Gastos
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/userdevmmz/monefy-gestor-de-gastos/releases/latest)
-![Versión](https://img.shields.io/github/v/release/userdevmmz/monefy-gestor-de-gastos?style=for-the-badge&label=versi%C3%B3n)
+**App móvil para llevar el control de ingresos y gastos personales.**
+
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK-8B5CF6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/userdevmmz/monefy-gestor-de-gastos/releases/latest)
+![Versión](https://img.shields.io/github/v/release/userdevmmz/monefy-gestor-de-gastos?style=for-the-badge&label=versi%C3%B3n&color=A78BFA)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Material 3](https://img.shields.io/badge/Material%203-757575?style=flat-square&logo=materialdesign&logoColor=white)
 
 </div>
+
+---
+
+## 🎓 Datos del proyecto
+
+| | |
+|---|---|
+| **Materia** | Desarrollo de aplicaciones móviles |
+| **Institución** | Universidad Tecnológica de Tabasco (UT Tabasco) |
+| **Tipo** | Proyecto escolar — aplicación Android |
+| **Versión** | 1.0.0 |
+
+---
+
+## ✨ Funciones
+
+| | Función | Descripción |
+|:-:|---|---|
+| 💸 | **Ingresos y gastos** | Registro de movimientos con categorías y notas. |
+| 🗂️ | **Historial** | Movimientos por mes, con búsqueda y filtros (todos / gastos / ingresos). |
+| 📊 | **Estadísticas** | Distribución por categoría, promedio diario y cierre estimado del mes. |
+| 🎯 | **Presupuestos y metas** | Límite de gasto por categoría y metas de ahorro. |
+| 💱 | **Otras monedas** | Gastos en USD, EUR… convertidos a la moneda principal con tipo de cambio en línea. |
+| 📄 | **Reporte en PDF** | Genera un reporte de tus movimientos. |
+| 🎨 | **Personalización** | Modo claro/oscuro y color de acento configurable. |
+| ↩️ | **Deshacer** | Recupera un movimiento borrado o un monto mal escrito. |
 
 ---
 
@@ -22,49 +51,92 @@
 2. Ábrelo en tu teléfono Android.
 3. Si te lo pide, permite **"Instalar apps de fuentes desconocidas"**.
 
-> **Requisitos:** Android 7.0 o superior.
+> **Requisitos:** Android 7.0 o superior y conexión a internet.
 
 ---
 
-App móvil para llevar el control de ingresos y gastos personales, hecha en Flutter con Firebase.
-Materia: Desarrollo de aplicaciones móviles – UT Tabasco.
+## 🏗️ Arquitectura
 
-## Funciones
-- Registro de ingresos y gastos con categorías y notas.
-- Historial por mes con búsqueda y filtros (todos / gastos / ingresos).
-- Estadísticas y análisis: distribución por categoría, promedio diario y cierre estimado.
-- Presupuestos por categoría y metas de ahorro.
-- Gastos en otras monedas (USD, EUR...) convertidos a la moneda principal con una API de tipo de cambio.
-- Reporte en PDF.
-- Modo claro/oscuro y color de acento configurable.
-- Deshacer al borrar un movimiento y al escribir un monto.
+La app está organizada por capas. Las pantallas leen el estado desde los *providers*, y estos se comunican con Firebase y con los servicios externos.
 
-## Arquitectura
-Proyecto organizado por capas dentro de `lib/`:
-- `models/`: clases de datos (Transaccion, Categoria, Meta...).
-- `providers/`: estado de la app y acceso a Firestore.
-- `screens/`: pantallas (Inicio, Historial, Estadísticas, Perfil, Registrar...).
-- `services/`: servicios externos (conversión de monedas, Analytics, autenticación).
-- `widgets/` y `core/`: componentes reutilizables, tema y navegación.
+```mermaid
+flowchart TD
+    UI["📱 screens/ y widgets/<br/>Interfaz de usuario"] --> P["🔄 providers/<br/>Estado de la app (ChangeNotifier)"]
+    P --> M["📦 models/<br/>Transaccion · Categoria · Meta"]
+    P --> FS[("☁️ Cloud Firestore<br/>datos por usuario")]
+    P --> S["🛠️ services/"]
+    S --> AUTH["🔐 Firebase Auth"]
+    S --> AN["📈 Firebase Analytics"]
+    S --> API["💱 API de tipo de cambio"]
+```
 
-## Manejo de estado
-Provider (`ChangeNotifier`): `TransaccionesProvider`, `PresupuestosProvider`, `MetasProvider`, `MonedaProvider`, `UsuarioProvider`, `ThemeProvider`, `ConversionProvider`.
+### Manejo de estado
 
-## Persistencia
-- Firebase Authentication (correo y contraseña).
-- Cloud Firestore: datos por usuario en `users/{uid}/transacciones`, presupuestos y metas, con actualización en tiempo real.
-- Reglas de seguridad: cada usuario solo puede leer y escribir sus propios datos.
-- Firebase Analytics: eventos de inicio de sesión y uso.
+Se usa **Provider** con `ChangeNotifier`:
 
-## Navegación y UI
-Material 3, barra de navegación inferior animada con botón central "+", transiciones entre pantallas y flecha de regreso.
+`TransaccionesProvider` · `PresupuestosProvider` · `MetasProvider` · `MonedaProvider` · `UsuarioProvider` · `ThemeProvider` · `ConversionProvider`
 
-## Cómo ejecutarla
-Primero `flutter pub get` y después `flutter run`.
+### Estructura de carpetas
 
-## Cómo generar el APK
-Con el comando `flutter build apk --release`.
+```
+lib/
+├── core/        → tema, navegación, monedas y cálculos financieros
+├── models/      → clases de datos (Transaccion, Categoria, Meta)
+├── providers/   → estado de la app y acceso a Firestore
+├── screens/     → pantallas (Inicio, Historial, Estadísticas, Metas, Perfil…)
+├── services/    → autenticación, Analytics y conversión de monedas
+├── widgets/     → componentes reutilizables (gráfica de dona, convertidor…)
+└── main.dart    → punto de entrada
+```
+
+---
+
+## ☁️ Persistencia y seguridad
+
+- **Firebase Authentication** — inicio de sesión con correo y contraseña.
+- **Cloud Firestore** — los datos de cada usuario se guardan en `users/{uid}/…` (transacciones, presupuestos y metas) y se actualizan en tiempo real.
+- **Reglas de seguridad** — cada usuario solo puede leer y escribir **sus propios datos**, y se valida el formato de cada registro (montos positivos, campos permitidos, longitud de textos).
+- **Firebase Analytics** — eventos de inicio de sesión y uso.
+
+---
+
+## 🧭 Navegación e interfaz
+
+Diseño con **Material 3**, barra de navegación inferior animada con botón central **"+"** para registrar movimientos, transiciones entre pantallas y flecha de regreso.
+
+---
+
+## 💻 Ejecutar el proyecto
+
+```bash
+flutter pub get      # instala las dependencias
+flutter run          # ejecuta la app en un emulador o teléfono
+```
+
+### Generar el APK
+
+```bash
+flutter build apk --release
+```
+
 El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`.
 
-## Tecnologías
-Flutter, Dart, Provider, Firebase (Auth, Firestore, Analytics), API de tipo de cambio, pdf/printing.
+---
+
+## 🧰 Tecnologías
+
+| Área | Herramienta |
+|---|---|
+| Framework | Flutter (Dart) |
+| Estado | Provider |
+| Backend | Firebase Auth · Cloud Firestore · Firebase Analytics |
+| Reportes | pdf · printing |
+| Datos externos | API de tipo de cambio |
+
+---
+
+<div align="center">
+
+Hecho por **[userdevmmz](https://github.com/userdevmmz)** · UT Tabasco 🇲🇽
+
+</div>
