@@ -1,0 +1,9 @@
+
+# Archivos privados (nunca subir)
+.env
+.env.*
+*.jks
+*.keystore
+android/key.properties
+**/serviceAccountKey*.json
+**/*firebase-adminsdk*.json
